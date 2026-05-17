@@ -1,0 +1,26 @@
+services:
+  uber-postgresql:
+    image: postgres:15
+    ports:
+      - 15432:5432
+    environment:
+      - POSTGRES_USER=user
+      - POSTGRES_PASSWORD=very-secure-password
+      - POSTGRES_DB=uber_system
+
+  opensearch:
+    image: opensearchproject/opensearch:2.11.0
+    container_name: opensearch
+    environment:
+      - discovery.type=single-node
+      - plugins.security.disabled=true
+      - OPENSEARCH_JAVA_OPTS=-Xms512m -Xmx512m
+    ports:
+      - "9200:9200"
+    volumes:
+      - opensearch-data:/usr/share/opensearch/data
+
+volumes:
+  opensearch-data:
+
+

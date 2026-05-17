@@ -1,0 +1,29 @@
+server:
+  port: 8081
+spring:
+  application:
+    name: uber
+  datasource:
+    url: jdbc:postgresql://localhost:15432/uber_system
+    username: user
+    password: very-secure-password
+  flyway:
+    baseline-on-migrate: true
+  jpa:
+    hibernate:
+      ddl-auto: update
+
+app:
+  location:
+    google:
+      api-key: ${GOOGLE_PLACES_API_KEY:GOOGLE_API_TOKEN}
+    osm:
+      base-url: https://nominatim.openstreetmap.org
+      user-agent: uber-app/1.0
+
+opensearch:
+  host: localhost
+  port: 9200
+  scheme: http
+  username: admin
+  password: admin
